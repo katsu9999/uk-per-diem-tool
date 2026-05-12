@@ -1,0 +1,40 @@
+London
+Paris
+Frankfurt
+Düsseldorf
+Brussels
+Amsterdam
+Hamburg
+Munich
+Berlin
+Madrid
+Barcelona
+Milan
+Rome
+Zurich
+Geneva
+Stockholm
+Copenhagen
+Oslo
+Helsinki
+Dublin
+Tokyo
+Osaka
+Singapore
+Hong Kong
+Shanghai
+Beijing
+Seoul
+Bangkok
+Dubai
+Riyadh
+Mumbai
+Delhi
+New York
+Los Angeles
+San Francisco
+Boston
+Chicago
+Toronto
+Sydney
+Melbourne
