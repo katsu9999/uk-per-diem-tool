@@ -1,0 +1,694 @@
+{
+  "Australia": {
+    "currency": "All rates are in Australian dollars (unless otherwise stated).",
+    "cities": {
+      "Canberra": {
+        "over_5_hours": 55.0,
+        "over_10_hours": 132.5,
+        "rate_24h": 164.5,
+        "room_rate": 238.5,
+        "breakfast": 22.0,
+        "lunch": 50.0,
+        "dinner": 73.0,
+        "other": 0.0,
+        "drinks": 9.5,
+        "hotel_to_office": 10.0,
+        "total_residual": 164.5
+      },
+      "Melbourne": {
+        "over_5_hours": 77.5,
+        "over_10_hours": 181.0,
+        "rate_24h": 236.5,
+        "room_rate": 262.5,
+        "breakfast": 46.0,
+        "lunch": 71.0,
+        "dinner": 97.0,
+        "other": 0.0,
+        "drinks": 13.0,
+        "hotel_to_office": 9.5,
+        "total_residual": 236.5
+      },
+      "Sydney": {
+        "over_5_hours": 57.5,
+        "over_10_hours": 147.5,
+        "rate_24h": 195.0,
+        "room_rate": 227.0,
+        "breakfast": 38.0,
+        "lunch": 51.5,
+        "dinner": 84.5,
+        "other": 0.0,
+        "drinks": 11.5,
+        "hotel_to_office": 9.5,
+        "total_residual": 195.0
+      }
+    }
+  },
+  "Belgium": {
+    "currency": "All rates are in euros (unless otherwise stated).",
+    "cities": {
+      "Brussels": {
+        "over_5_hours": 27.0,
+        "over_10_hours": 71.0,
+        "rate_24h": 76.0,
+        "room_rate": 165.5,
+        "breakfast": 0.0,
+        "lunch": 23.0,
+        "dinner": 40.0,
+        "other": 0.0,
+        "drinks": 8.0,
+        "hotel_to_office": 5.0,
+        "total_residual": 76.0
+      }
+    }
+  },
+  "Canada": {
+    "currency": "All rates are in Canadian dollars (unless otherwise stated).",
+    "cities": {
+      "Toronto": {
+        "over_5_hours": 46.0,
+        "over_10_hours": 118.0,
+        "rate_24h": 151.5,
+        "room_rate": 181.0,
+        "breakfast": 24.0,
+        "lunch": 41.5,
+        "dinner": 67.5,
+        "other": 0.0,
+        "drinks": 9.0,
+        "hotel_to_office": 9.5,
+        "total_residual": 151.5
+      }
+    }
+  },
+  "China": {
+    "currency": "All rates are in Chinese yuan (unless otherwise stated).",
+    "cities": {
+      "Beijing": {
+        "over_5_hours": 232.0,
+        "over_10_hours": 563.0,
+        "rate_24h": 605.5,
+        "room_rate": 1344.5,
+        "breakfast": 0.0,
+        "lunch": 205.0,
+        "dinner": 304.0,
+        "other": 0.0,
+        "drinks": 54.0,
+        "hotel_to_office": 42.5,
+        "total_residual": 605.5
+      },
+      "Shanghai": {
+        "over_5_hours": 232.0,
+        "over_10_hours": 563.0,
+        "rate_24h": 605.5,
+        "room_rate": 1328.5,
+        "breakfast": 0.0,
+        "lunch": 205.0,
+        "dinner": 304.0,
+        "other": 0.0,
+        "drinks": 54.0,
+        "hotel_to_office": 42.5,
+        "total_residual": 605.5
+      }
+    }
+  },
+  "Denmark": {
+    "currency": "All rates are in Danish krone (unless otherwise stated).",
+    "cities": {
+      "Copenhagen": {
+        "over_5_hours": 235.0,
+        "over_10_hours": 683.0,
+        "rate_24h": 895.5,
+        "room_rate": 1200.0,
+        "breakfast": 164.0,
+        "lunch": 213.0,
+        "dinner": 426.0,
+        "other": 0.0,
+        "drinks": 44.0,
+        "hotel_to_office": 48.5,
+        "total_residual": 895.5
+      }
+    }
+  },
+  "Finland": {
+    "currency": "All rates are in euros (unless otherwise stated).",
+    "cities": {
+      "Helsinki": {
+        "over_5_hours": 33.0,
+        "over_10_hours": 75.5,
+        "rate_24h": 82.0,
+        "room_rate": 146.5,
+        "breakfast": 0.0,
+        "lunch": 28.5,
+        "dinner": 38.0,
+        "other": 0.0,
+        "drinks": 9.0,
+        "hotel_to_office": 6.5,
+        "total_residual": 82.0
+      }
+    }
+  },
+  "France": {
+    "currency": "All rates are in euros (unless otherwise stated).",
+    "cities": {
+      "Paris": {
+        "over_5_hours": 40.0,
+        "over_10_hours": 86.5,
+        "rate_24h": 117.0,
+        "room_rate": 199.5,
+        "breakfast": 24.0,
+        "lunch": 35.5,
+        "dinner": 42.0,
+        "other": 0.0,
+        "drinks": 9.0,
+        "hotel_to_office": 6.5,
+        "total_residual": 117.0
+      }
+    }
+  },
+  "Germany": {
+    "currency": "All rates are in euros (unless otherwise stated).",
+    "cities": {
+      "Berlin": {
+        "over_5_hours": 22.0,
+        "over_10_hours": 65.5,
+        "rate_24h": 72.0,
+        "room_rate": 167.5,
+        "breakfast": 0.0,
+        "lunch": 18.5,
+        "dinner": 40.5,
+        "other": 0.0,
+        "drinks": 6.5,
+        "hotel_to_office": 6.5,
+        "total_residual": 72.0
+      },
+      "Dusseldorf": {
+        "over_5_hours": 23.0,
+        "over_10_hours": 59.0,
+        "rate_24h": 66.0,
+        "room_rate": 110.5,
+        "breakfast": 0.0,
+        "lunch": 19.5,
+        "dinner": 33.0,
+        "other": 0.0,
+        "drinks": 6.5,
+        "hotel_to_office": 7.0,
+        "total_residual": 66.0
+      },
+      "Munich": {
+        "over_5_hours": 29.0,
+        "over_10_hours": 73.0,
+        "rate_24h": 79.5,
+        "room_rate": 147.0,
+        "breakfast": 0.0,
+        "lunch": 25.5,
+        "dinner": 41.0,
+        "other": 0.0,
+        "drinks": 6.5,
+        "hotel_to_office": 6.5,
+        "total_residual": 79.5
+      }
+    }
+  },
+  "Hong Kong": {
+    "currency": "All rates are in Hong Kong dollars (unless otherwise stated).",
+    "cities": {
+      "Hong Kong": {
+        "over_5_hours": 292.5,
+        "over_10_hours": 761.5,
+        "rate_24h": 816.5,
+        "room_rate": 2376.5,
+        "breakfast": 0.0,
+        "lunch": 253.0,
+        "dinner": 429.5,
+        "other": 0.0,
+        "drinks": 79.0,
+        "hotel_to_office": 55.0,
+        "total_residual": 816.5
+      }
+    }
+  },
+  "India": {
+    "currency": "All rates are Indian rupees (unless otherwise stated).",
+    "cities": {
+      "Mumbai": {
+        "over_5_hours": 2186.0,
+        "over_10_hours": 4567.5,
+        "rate_24h": 5108.0,
+        "room_rate": 14888.5,
+        "breakfast": 0.0,
+        "lunch": 1950.5,
+        "dinner": 2146.5,
+        "other": 0.0,
+        "drinks": 470.5,
+        "hotel_to_office": 540.5,
+        "total_residual": 5108.0
+      },
+      "New Delhi": {
+        "over_5_hours": 2334.0,
+        "over_10_hours": 5572.0,
+        "rate_24h": 6100.5,
+        "room_rate": 13926.0,
+        "breakfast": 0.0,
+        "lunch": 2020.5,
+        "dinner": 2924.5,
+        "other": 0.0,
+        "drinks": 627.0,
+        "hotel_to_office": 528.5,
+        "total_residual": 6100.5
+      }
+    }
+  },
+  "Ireland": {
+    "currency": "All rates are in euros (unless otherwise stated).",
+    "cities": {
+      "Dublin": {
+        "over_5_hours": 38.5,
+        "over_10_hours": 94.0,
+        "rate_24h": 99.0,
+        "room_rate": 149.0,
+        "breakfast": 0.0,
+        "lunch": 34.0,
+        "dinner": 51.5,
+        "other": 0.0,
+        "drinks": 8.5,
+        "hotel_to_office": 5.0,
+        "total_residual": 99.0
+      }
+    }
+  },
+  "Italy": {
+    "currency": "All rates are in euros (unless otherwise stated).",
+    "cities": {
+      "Bologna": {
+        "over_5_hours": 34.0,
+        "over_10_hours": 84.5,
+        "rate_24h": 96.5,
+        "room_rate": 230.0,
+        "breakfast": 0.0,
+        "lunch": 31.5,
+        "dinner": 48.0,
+        "other": 6.5,
+        "drinks": 5.0,
+        "hotel_to_office": 5.5,
+        "total_residual": 96.5
+      },
+      "Florence": {
+        "over_5_hours": 34.0,
+        "over_10_hours": 84.5,
+        "rate_24h": 96.5,
+        "room_rate": 230.0,
+        "breakfast": 0.0,
+        "lunch": 31.5,
+        "dinner": 48.0,
+        "other": 6.5,
+        "drinks": 5.0,
+        "hotel_to_office": 5.5,
+        "total_residual": 96.5
+      },
+      "Genoa": {
+        "over_5_hours": 34.0,
+        "over_10_hours": 84.5,
+        "rate_24h": 96.5,
+        "room_rate": 230.0,
+        "breakfast": 0.0,
+        "lunch": 31.5,
+        "dinner": 48.0,
+        "other": 6.5,
+        "drinks": 5.0,
+        "hotel_to_office": 5.5,
+        "total_residual": 96.5
+      },
+      "Milan": {
+        "over_5_hours": 34.0,
+        "over_10_hours": 84.5,
+        "rate_24h": 96.5,
+        "room_rate": 230.0,
+        "breakfast": 0.0,
+        "lunch": 31.5,
+        "dinner": 48.0,
+        "other": 6.5,
+        "drinks": 5.0,
+        "hotel_to_office": 5.5,
+        "total_residual": 96.5
+      },
+      "Turin": {
+        "over_5_hours": 34.0,
+        "over_10_hours": 84.5,
+        "rate_24h": 96.5,
+        "room_rate": 230.0,
+        "breakfast": 0.0,
+        "lunch": 31.5,
+        "dinner": 48.0,
+        "other": 6.5,
+        "drinks": 5.0,
+        "hotel_to_office": 5.5,
+        "total_residual": 96.5
+      },
+      "Venice": {
+        "over_5_hours": 34.0,
+        "over_10_hours": 84.5,
+        "rate_24h": 96.5,
+        "room_rate": 230.0,
+        "breakfast": 0.0,
+        "lunch": 31.5,
+        "dinner": 48.0,
+        "other": 6.5,
+        "drinks": 5.0,
+        "hotel_to_office": 5.5,
+        "total_residual": 96.5
+      },
+      "Rome": {
+        "over_5_hours": 35.5,
+        "over_10_hours": 81.5,
+        "rate_24h": 90.0,
+        "room_rate": 170.0,
+        "breakfast": 0.0,
+        "lunch": 31.5,
+        "dinner": 42.5,
+        "other": 2.5,
+        "drinks": 7.5,
+        "hotel_to_office": 6.0,
+        "total_residual": 90.0
+      },
+      "Naples": {
+        "over_5_hours": 35.5,
+        "over_10_hours": 81.5,
+        "rate_24h": 90.0,
+        "room_rate": 170.0,
+        "breakfast": 0.0,
+        "lunch": 31.5,
+        "dinner": 42.5,
+        "other": 2.5,
+        "drinks": 7.5,
+        "hotel_to_office": 6.0,
+        "total_residual": 90.0
+      }
+    }
+  },
+  "Japan": {
+    "currency": "All rates are in Japanese yen (unless otherwise stated).",
+    "cities": {
+      "Osaka": {
+        "over_5_hours": 2578.0,
+        "over_10_hours": 8239.5,
+        "rate_24h": 11474.0,
+        "room_rate": 15333.5,
+        "breakfast": 2359.0,
+        "lunch": 1634.0,
+        "dinner": 4718.0,
+        "other": 0.0,
+        "drinks": 1887.5,
+        "hotel_to_office": 875.5,
+        "total_residual": 11474.0
+      },
+      "Tokyo": {
+        "over_5_hours": 4445.5,
+        "over_10_hours": 10534.5,
+        "rate_24h": 11290.5,
+        "room_rate": 18381.5,
+        "breakfast": 0.0,
+        "lunch": 3641.0,
+        "dinner": 5285.0,
+        "other": 0.0,
+        "drinks": 1608.5,
+        "hotel_to_office": 756.0,
+        "total_residual": 11290.5
+      }
+    }
+  },
+  "Korea, Republic": {
+    "currency": "All rates are in South Korean won (unless otherwise stated).",
+    "cities": {
+      "Seoul": {
+        "over_5_hours": 64949.0,
+        "over_10_hours": 147488.0,
+        "rate_24h": 167991.0,
+        "room_rate": 277384.0,
+        "breakfast": 0.0,
+        "lunch": 53447.5,
+        "dinner": 71037.5,
+        "other": 11276.0,
+        "drinks": 23003.0,
+        "hotel_to_office": 9227.0,
+        "total_residual": 167991.0
+      }
+    }
+  },
+  "Netherlands": {
+    "currency": "All rates are in euros (unless otherwise stated).",
+    "cities": {
+      "Amsterdam": {
+        "over_5_hours": 25.0,
+        "over_10_hours": 65.0,
+        "rate_24h": 72.0,
+        "room_rate": 150.0,
+        "breakfast": 0.0,
+        "lunch": 22.0,
+        "dinner": 37.5,
+        "other": 0.0,
+        "drinks": 5.5,
+        "hotel_to_office": 7.0,
+        "total_residual": 72.0
+      }
+    }
+  },
+  "Norway": {
+    "currency": "All rates are in Norwegian krone (unless otherwise stated).",
+    "cities": {
+      "Oslo": {
+        "over_5_hours": 326.0,
+        "over_10_hours": 806.5,
+        "rate_24h": 848.0,
+        "room_rate": 1192.5,
+        "breakfast": 0.0,
+        "lunch": 296.5,
+        "dinner": 451.0,
+        "other": 0.0,
+        "drinks": 59.0,
+        "hotel_to_office": 41.5,
+        "total_residual": 848.0
+      }
+    }
+  },
+  "Saudi Arabia": {
+    "currency": "All rates are in Saudi riyal (unless otherwise stated).",
+    "cities": {
+      "Riyadh": {
+        "over_5_hours": 135.5,
+        "over_10_hours": 344.5,
+        "rate_24h": 484.5,
+        "room_rate": 674.5,
+        "breakfast": 106.5,
+        "lunch": 118.0,
+        "dinner": 192.0,
+        "other": 0.0,
+        "drinks": 34.5,
+        "hotel_to_office": 33.5,
+        "total_residual": 484.5
+      }
+    }
+  },
+  "Singapore": {
+    "currency": "All rates are in Singapore dollars (unless otherwise stated).",
+    "cities": {
+      "Singapore": {
+        "over_5_hours": 91.5,
+        "over_10_hours": 206.5,
+        "rate_24h": 218.0,
+        "room_rate": 318.0,
+        "breakfast": 0.0,
+        "lunch": 79.0,
+        "dinner": 102.5,
+        "other": 0.0,
+        "drinks": 25.0,
+        "hotel_to_office": 11.5,
+        "total_residual": 218.0
+      }
+    }
+  },
+  "Spain": {
+    "currency": "All rates are in euros (unless otherwise stated).",
+    "cities": {
+      "Barcelona": {
+        "over_5_hours": 28.0,
+        "over_10_hours": 76.0,
+        "rate_24h": 101.5,
+        "room_rate": 176.0,
+        "breakfast": 20.0,
+        "lunch": 24.5,
+        "dinner": 44.5,
+        "other": 0.0,
+        "drinks": 7.0,
+        "hotel_to_office": 5.5,
+        "total_residual": 101.5
+      },
+      "Madrid": {
+        "over_5_hours": 32.0,
+        "over_10_hours": 86.0,
+        "rate_24h": 114.5,
+        "room_rate": 172.5,
+        "breakfast": 23.0,
+        "lunch": 29.5,
+        "dinner": 51.5,
+        "other": 0.0,
+        "drinks": 5.0,
+        "hotel_to_office": 5.5,
+        "total_residual": 114.5
+      }
+    }
+  },
+  "Sweden": {
+    "currency": "All rates are in Swedish krone (unless otherwise stated).",
+    "cities": {
+      "Stockholm": {
+        "over_5_hours": 379.0,
+        "over_10_hours": 857.5,
+        "rate_24h": 917.5,
+        "room_rate": 1939.5,
+        "breakfast": 0.0,
+        "lunch": 345.0,
+        "dinner": 445.0,
+        "other": 0.0,
+        "drinks": 67.5,
+        "hotel_to_office": 60.0,
+        "total_residual": 917.5
+      }
+    }
+  },
+  "Switzerland": {
+    "currency": "All rates are in Swiss franc (unless otherwise stated).",
+    "cities": {
+      "Berne": {
+        "over_5_hours": 47.0,
+        "over_10_hours": 109.5,
+        "rate_24h": 118.0,
+        "room_rate": 184.5,
+        "breakfast": 0.0,
+        "lunch": 43.0,
+        "dinner": 59.0,
+        "other": 0.0,
+        "drinks": 7.5,
+        "hotel_to_office": 8.5,
+        "total_residual": 118.0
+      },
+      "Geneva": {
+        "over_5_hours": 44.6,
+        "over_10_hours": 117.5,
+        "rate_24h": 155.5,
+        "room_rate": 207.5,
+        "breakfast": 28.0,
+        "lunch": 40.0,
+        "dinner": 69.0,
+        "other": 0.0,
+        "drinks": 8.5,
+        "hotel_to_office": 10.0,
+        "total_residual": 155.5
+      }
+    }
+  },
+  "Thailand": {
+    "currency": "All rates are in Thai baht (unless otherwise stated).",
+    "cities": {
+      "Bangkok": {
+        "over_5_hours": 1048.0,
+        "over_10_hours": 2565.5,
+        "rate_24h": 2965.0,
+        "room_rate": 5442.5,
+        "breakfast": 0.0,
+        "lunch": 884.5,
+        "dinner": 1354.0,
+        "other": 163.5,
+        "drinks": 327.0,
+        "hotel_to_office": 236.0,
+        "total_residual": 2965.0
+      }
+    }
+  },
+  "United Arab Emirates": {
+    "currency": "All rates are in United Arab Emirates dirham (unelss otherwise stated).",
+    "cities": {
+      "Dubai": {
+        "over_5_hours": 161.0,
+        "over_10_hours": 432.0,
+        "rate_24h": 614.5,
+        "room_rate": 949.5,
+        "breakfast": 127.0,
+        "lunch": 139.5,
+        "dinner": 250.0,
+        "other": 23.5,
+        "drinks": 42.5,
+        "hotel_to_office": 32.0,
+        "total_residual": 614.5
+      }
+    }
+  },
+  "United States of America": {
+    "currency": "All rates are in US dollars (unless otherwise stated).",
+    "cities": {
+      "Boston": {
+        "over_5_hours": 32.0,
+        "over_10_hours": 76.5,
+        "rate_24h": 97.5,
+        "room_rate": 239.0,
+        "breakfast": 13.0,
+        "lunch": 29.0,
+        "dinner": 41.5,
+        "other": 0.0,
+        "drinks": 6.0,
+        "hotel_to_office": 8.0,
+        "total_residual": 97.5
+      },
+      "Chicago": {
+        "over_5_hours": 34.5,
+        "over_10_hours": 84.0,
+        "rate_24h": 112.5,
+        "room_rate": 198.0,
+        "breakfast": 21.0,
+        "lunch": 30.0,
+        "dinner": 45.0,
+        "other": 0.0,
+        "drinks": 9.0,
+        "hotel_to_office": 7.5,
+        "total_residual": 112.5
+      },
+      "Los Angeles": {
+        "over_5_hours": 28.5,
+        "over_10_hours": 72.0,
+        "rate_24h": 93.0,
+        "room_rate": 193.0,
+        "breakfast": 12.5,
+        "lunch": 24.5,
+        "dinner": 40.0,
+        "other": 0.0,
+        "drinks": 7.5,
+        "hotel_to_office": 8.5,
+        "total_residual": 93.0
+      },
+      "New York": {
+        "over_5_hours": 31.0,
+        "over_10_hours": 76.5,
+        "rate_24h": 102.5,
+        "room_rate": 216.0,
+        "breakfast": 18.0,
+        "lunch": 27.0,
+        "dinner": 42.0,
+        "other": 0.0,
+        "drinks": 7.5,
+        "hotel_to_office": 8.0,
+        "total_residual": 102.5
+      },
+      "San Francisco": {
+        "over_5_hours": 21.0,
+        "over_10_hours": 71.5,
+        "rate_24h": 99.5,
+        "room_rate": 190.5,
+        "breakfast": 20.5,
+        "lunch": 16.5,
+        "dinner": 46.5,
+        "other": 0.0,
+        "drinks": 8.5,
+        "hotel_to_office": 7.5,
+        "total_residual": 99.5
+      }
+    }
+  }
+}

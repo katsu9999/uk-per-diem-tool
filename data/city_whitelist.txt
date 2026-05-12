@@ -1,17 +1,20 @@
-London
 Paris
-Frankfurt
-Düsseldorf
+Dusseldorf
 Brussels
 Amsterdam
-Hamburg
 Munich
 Berlin
 Madrid
 Barcelona
+Bologna
+Florence
+Genoa
 Milan
+Turin
+Venice
 Rome
-Zurich
+Naples
+Berne
 Geneva
 Stockholm
 Copenhagen
@@ -29,7 +32,7 @@ Bangkok
 Dubai
 Riyadh
 Mumbai
-Delhi
+New Delhi
 New York
 Los Angeles
 San Francisco
@@ -38,3 +41,4 @@ Chicago
 Toronto
 Sydney
 Melbourne
+Canberra

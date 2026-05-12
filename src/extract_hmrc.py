@@ -62,9 +62,24 @@ def parse_hmrc_page(html: str) -> dict:
     content_root = soup.find("div", class_="govspeak") or soup.find("main") or soup
     for elem in content_root.find_all(["h3", "p", "h4", "table"]):
         if elem.name == "h3":
-            label = elem.get_text(strip=True)
+            label = elem.get_text(strip=True).rstrip(",").strip()
             # Skip single-letter section markers ('A', 'B', ..., 'Z') and empties.
-            if len(label) > 1 and not label.startswith("Countries"):
+            if len(label) <= 1 or label.startswith("Countries"):
+                continue
+            # Distinguish "City, Country" h3 (table follows directly) from "Country" h3
+            # (a <p> currency note or <h4> city heading comes between).
+            next_sibling = elem.find_next_sibling()
+            is_city_style = (
+                "," in label
+                and next_sibling is not None
+                and next_sibling.name == "table"
+            )
+            if is_city_style:
+                city_part, country_part = label.split(",", 1)
+                current_country = country_part.strip()
+                rates.setdefault(current_country, {"currency": "", "cities": {}})
+                rates[current_country]["cities"][city_part.strip()] = _parse_rate_table(next_sibling)
+            else:
                 current_country = label
                 rates.setdefault(current_country, {"currency": "", "cities": {}})
         elif elem.name == "p" and current_country:
@@ -73,13 +88,37 @@ def parse_hmrc_page(html: str) -> dict:
                 rates[current_country]["currency"] = text
         elif elem.name == "h4" and current_country:
             heading = elem.get_text(strip=True)
-            city = heading.split(",")[0].strip()
             table = elem.find_next("table")
-            if table is not None:
-                rates[current_country]["cities"][city] = _parse_rate_table(table)
+            if table is None:
+                continue
+            parsed = _parse_rate_table(table)
+            for city in _expand_city_heading(heading):
+                rates[current_country]["cities"][city] = parsed
 
     # Drop countries that ended up with no cities (e.g., editorial-only sections).
     return {c: d for c, d in rates.items() if d["cities"]}
+
+
+def _expand_city_heading(heading: str) -> list[str]:
+    """Expand HMRC h4 heading into one or more canonical city names.
+
+    Examples:
+      'Berlin, Germany'                                     -> ['Berlin']
+      'Mumbai (Bombay), India'                              -> ['Mumbai']
+      'Rome and Naples, Italy'                              -> ['Rome', 'Naples']
+      'Bologna, Florence, Genoa, Milan, Turin and Venice, Italy'
+                                                            -> ['Bologna', ..., 'Venice']
+      'Seoul (also applies to Ulsan, Busan...), Republic of Korea'
+                                                            -> ['Seoul']
+    """
+    # 1) Strip parenthetical aliases first (may contain commas).
+    without_parens = re.sub(r"\s*\([^)]*\)", "", heading)
+    # 2) Drop trailing country (last comma-separated segment).
+    parts = without_parens.rsplit(",", 1)
+    cities_part = parts[0] if len(parts) == 2 else without_parens
+    # 3) Replace ' and ' with comma, then split.
+    cities_part = re.sub(r"\s+and\s+", ", ", cities_part)
+    return [c.strip() for c in cities_part.split(",") if c.strip()]
 
 
 def _parse_rate_table(table) -> dict:
