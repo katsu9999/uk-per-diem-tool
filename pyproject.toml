@@ -1,7 +1,7 @@
 [project]
-name = "abuk-per-diem"
+name = "uk-per-diem-tool"
 version = "0.1.0"
-description = "ABeam UK per diem calculator (HMRC EIM05250)"
+description = "Free UK overseas per diem calculator using HMRC EIM05250 scale rates"
 requires-python = ">=3.12"
 dependencies = [
     "requests>=2.31",

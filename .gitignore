@@ -7,6 +7,8 @@ node_modules/
 .pytest_cache/
 .coverage
 htmlcov/
+dist/_*.json
+dist/_*.txt
 dist/*.html.tmp
 *.egg-info/
 

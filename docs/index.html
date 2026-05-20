@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UK Per Diem — HMRC EIM05250 Calculator</title>
+<meta name="description" content="Free UK business-trip per diem calculator using HMRC EIM05250 overseas scale rates. Standalone, offline, no sign-up, open source.">
+<style>
+  :root{
+    --brand:#2f6feb;          /* neutral blue */
+    --brand-dark:#1d4ed8;
+    --ink:#1f2933;
+    --ink-soft:#52606d;
+    --line:#d8dde4;
+    --line-soft:#eef0f3;
+    --bg:#f7f8fa;
+    --card:#ffffff;
+    --ok:#1f6f4a;
+    --warn:#b35a13;
+    --bad:#b32424;
+    --focus:rgba(47,111,235,.18);
+    --shadow:0 1px 3px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.04);
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--brand-dark)}
+  button{font:inherit;cursor:pointer}
+  input,select{font:inherit;color:inherit}
+  header.appbar{
+    background:var(--ink);color:#fff;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  header.appbar .brand{display:flex;align-items:baseline;gap:10px}
+  header.appbar .brand strong{font-size:18px;letter-spacing:.02em}
+  header.appbar .brand .tag{
+    background:var(--brand);color:#fff;font-size:11px;font-weight:600;
+    padding:2px 8px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase
+  }
+  header.appbar .meta{font-size:12px;opacity:.75}
+  main{max-width:1100px;margin:0 auto;padding:24px}
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px 22px;margin-bottom:18px;
+  }
+  .panel h2{margin:0 0 14px;font-size:16px;letter-spacing:.01em;color:var(--ink)}
+  .panel h2 small{color:var(--ink-soft);font-weight:400;font-size:12px;margin-left:8px}
+  .leg{
+    border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px;
+    background:#fcfdfe;position:relative;
+  }
+  .leg .leg-head{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;
+    color:var(--ink-soft);font-size:12px;letter-spacing:.05em;text-transform:uppercase
+  }
+  .leg .leg-head .leg-no{font-weight:700;color:var(--brand-dark)}
+  .leg .remove{
+    background:none;border:1px solid var(--line);color:var(--ink-soft);
+    padding:4px 10px;border-radius:6px;font-size:12px
+  }
+  .leg .remove:hover{border-color:var(--bad);color:var(--bad)}
+  .row{display:grid;grid-template-columns:1.2fr 1.6fr 1fr 1fr;gap:12px}
+  @media (max-width:780px){.row{grid-template-columns:1fr 1fr}}
+  .field label{display:block;font-size:11px;color:var(--ink-soft);margin-bottom:4px;letter-spacing:.03em;text-transform:uppercase}
+  .field input,.field select{
+    width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--focus)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .btn{
+    background:var(--brand);color:#fff;border:none;padding:9px 18px;border-radius:7px;
+    font-weight:600;letter-spacing:.02em
+  }
+  .btn:hover{background:var(--brand-dark)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--brand);color:var(--brand-dark)}
+  .btn.subtle{background:transparent;color:var(--brand-dark);padding:6px 0}
+  .btn.subtle:hover{text-decoration:underline}
+  .alert{
+    background:#fff5e6;border:1px solid #f0c98a;color:#7a4b00;
+    padding:10px 12px;border-radius:6px;font-size:13px;margin-bottom:10px;display:none;
+  }
+  .alert.show{display:block}
+  table.result{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+  table.result th,table.result td{
+    padding:8px 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:middle
+  }
+  table.result thead th{
+    background:#fafbfc;color:var(--ink-soft);font-weight:600;font-size:11px;
+    letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--line)
+  }
+  table.result td.num{text-align:right;font-variant-numeric:tabular-nums}
+  table.result tr.subtotal td{font-weight:600;background:#fafbfc;border-top:1px solid var(--line)}
+  table.result tr.total td{font-weight:700;background:#eff5ff;font-size:14px;border-top:2px solid var(--brand)}
+  .band-pill{
+    display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;
+    background:#eef0f3;color:var(--ink-soft);font-weight:600
+  }
+  .band-pill.rate_24h{background:#dcefe4;color:var(--ok)}
+  .band-pill.over_10h{background:#fce6cc;color:var(--warn)}
+  .band-pill.over_5h{background:#fff5e6;color:var(--warn)}
+  .footer-info{
+    font-size:12px;color:var(--ink-soft);line-height:1.6;
+    border-top:1px dashed var(--line);padding-top:12px;margin-top:14px
+  }
+  .footer-info code{background:var(--line-soft);padding:1px 6px;border-radius:4px;font-size:11px}
+  .fx-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .fx-chip{
+    background:#fafbfc;border:1px solid var(--line);padding:4px 10px;border-radius:999px;
+    font-variant-numeric:tabular-nums;font-size:12px;color:var(--ink)
+  }
+  #empty-state{color:var(--ink-soft);font-style:italic;padding:24px 0;text-align:center}
+  @media print{
+    body{background:#fff}
+    header.appbar{background:#fff;color:#000;border-bottom:2px solid var(--brand);padding:8px 0}
+    header.appbar .brand .tag{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+    header.appbar .meta{color:var(--ink)}
+    main{padding:0}
+    .panel{box-shadow:none;border:none;padding:8px 0;margin-bottom:8px;break-inside:avoid}
+    .panel#input-panel,.actions,.btn,.remove,#empty-state{display:none !important}
+    table.result tr.total td{background:#fff;border-top:2px solid var(--ink)}
+  }
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="brand">
+    <strong>UK Per Diem</strong>
+    <span class="tag">beta</span>
+  </div>
+  <div class="meta">
+    HMRC EIM05250 (FY26) · FX: HMRC monthly <span id="fx-month">2026-05</span> · GBP base · <a href="https://github.com/katsu9999/uk-per-diem-tool" style="color:#fff;opacity:.85" target="_blank" rel="noopener">source</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="panel" id="input-panel">
+    <h2>Trip itinerary <small>add one leg per city visited</small></h2>
+    <div id="alert" class="alert"></div>
+    <div id="legs"></div>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="add-leg">+ Add another leg</button>
+      <button type="button" class="btn" id="calc">Calculate per diem</button>
+    </div>
+  </section>
+
+  <section class="panel" id="result-panel">
+    <h2>Result <small id="result-sub"></small></h2>
+    <div id="empty-state">Enter at least one leg above and click <b>Calculate per diem</b>.</div>
+    <div id="result-table-wrap" style="display:none">
+      <table class="result" id="result-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>City</th>
+            <th>Hours</th>
+            <th>Band</th>
+            <th>Room?</th>
+            <th class="num">Subsistence local</th>
+            <th class="num">Room local</th>
+            <th>CCY</th>
+            <th class="num">FX (per £1)</th>
+            <th class="num">Total GBP</th>
+          </tr>
+        </thead>
+        <tbody id="result-body"></tbody>
+        <tfoot id="result-foot"></tfoot>
+      </table>
+      <div class="footer-info">
+        <div><b>Applied FX rates (HMRC monthly, <span id="fx-month-2">2026-05</span>)</b></div>
+        <div class="fx-row" id="fx-chips"></div>
+        <div style="margin-top:10px">
+          Calculation rule: full 24-hour periods get <code>rate_24h + room_rate</code>; residual hours get
+          <code>over_10_hours</code> (10–23.99h) or <code>over_5_hours</code> (5–9.99h); under 5h gets nothing.
+          Trip data and computation stay in your browser — nothing is sent to any server.
+        </div>
+        <div style="margin-top:6px">
+          Sources:
+          <a href="https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim05250" target="_blank" rel="noopener">EIM05250</a>
+          ·
+          <a href="https://www.gov.uk/guidance/expenses-rates-for-employees-travelling-outside-the-uk" target="_blank" rel="noopener">Worldwide subsistence rates</a>
+          ·
+          <a href="https://www.trade-tariff.service.gov.uk/exchange_rates/monthly" target="_blank" rel="noopener">HMRC monthly FX</a>
+        </div>
+        <div style="margin-top:10px;color:#8a96a3">
+          Open source (MIT) · No tracking · No data leaves your browser · Not tax advice — confirm with your finance team
+        </div>
+      </div>
+      <div class="actions" style="margin-top:14px">
+        <button type="button" class="btn ghost" onclick="window.print()">Print / Save PDF</button>
+        <button type="button" class="btn subtle" id="reset">Reset all</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+"use strict";
+
+const RATES = {"Australia":{"currency":"All rates are in Australian dollars (unless otherwise stated).","cities":{"Canberra":{"over_5_hours":55.0,"over_10_hours":132.5,"rate_24h":164.5,"room_rate":238.5,"breakfast":22.0,"lunch":50.0,"dinner":73.0,"other":0.0,"drinks":9.5,"hotel_to_office":10.0,"total_residual":164.5},"Melbourne":{"over_5_hours":77.5,"over_10_hours":181.0,"rate_24h":236.5,"room_rate":262.5,"breakfast":46.0,"lunch":71.0,"dinner":97.0,"other":0.0,"drinks":13.0,"hotel_to_office":9.5,"total_residual":236.5},"Sydney":{"over_5_hours":57.5,"over_10_hours":147.5,"rate_24h":195.0,"room_rate":227.0,"breakfast":38.0,"lunch":51.5,"dinner":84.5,"other":0.0,"drinks":11.5,"hotel_to_office":9.5,"total_residual":195.0}}},"Belgium":{"currency":"All rates are in euros (unless otherwise stated).","cities":{"Brussels":{"over_5_hours":27.0,"over_10_hours":71.0,"rate_24h":76.0,"room_rate":165.5,"breakfast":0.0,"lunch":23.0,"dinner":40.0,"other":0.0,"drinks":8.0,"hotel_to_office":5.0,"total_residual":76.0}}},"Canada":{"currency":"All rates are in Canadian dollars (unless otherwise stated).","cities":{"Toronto":{"over_5_hours":46.0,"over_10_hours":118.0,"rate_24h":151.5,"room_rate":181.0,"breakfast":24.0,"lunch":41.5,"dinner":67.5,"other":0.0,"drinks":9.0,"hotel_to_office":9.5,"total_residual":151.5}}},"China":{"currency":"All rates are in Chinese yuan (unless otherwise stated).","cities":{"Beijing":{"over_5_hours":232.0,"over_10_hours":563.0,"rate_24h":605.5,"room_rate":1344.5,"breakfast":0.0,"lunch":205.0,"dinner":304.0,"other":0.0,"drinks":54.0,"hotel_to_office":42.5,"total_residual":605.5},"Shanghai":{"over_5_hours":232.0,"over_10_hours":563.0,"rate_24h":605.5,"room_rate":1328.5,"breakfast":0.0,"lunch":205.0,"dinner":304.0,"other":0.0,"drinks":54.0,"hotel_to_office":42.5,"total_residual":605.5}}},"Denmark":{"currency":"All rates are in Danish krone (unless otherwise stated).","cities":{"Copenhagen":{"over_5_hours":235.0,"over_10_hours":683.0,"rate_24h":895.5,"room_rate":1200.0,"breakfast":164.0,"lunch":213.0,"dinner":426.0,"other":0.0,"drinks":44.0,"hotel_to_office":48.5,"total_residual":895.5}}},"Finland":{"currency":"All rates are in euros (unless otherwise stated).","cities":{"Helsinki":{"over_5_hours":33.0,"over_10_hours":75.5,"rate_24h":82.0,"room_rate":146.5,"breakfast":0.0,"lunch":28.5,"dinner":38.0,"other":0.0,"drinks":9.0,"hotel_to_office":6.5,"total_residual":82.0}}},"France":{"currency":"All rates are in euros (unless otherwise stated).","cities":{"Paris":{"over_5_hours":40.0,"over_10_hours":86.5,"rate_24h":117.0,"room_rate":199.5,"breakfast":24.0,"lunch":35.5,"dinner":42.0,"other":0.0,"drinks":9.0,"hotel_to_office":6.5,"total_residual":117.0}}},"Germany":{"currency":"All rates are in euros (unless otherwise stated).","cities":{"Berlin":{"over_5_hours":22.0,"over_10_hours":65.5,"rate_24h":72.0,"room_rate":167.5,"breakfast":0.0,"lunch":18.5,"dinner":40.5,"other":0.0,"drinks":6.5,"hotel_to_office":6.5,"total_residual":72.0},"Dusseldorf":{"over_5_hours":23.0,"over_10_hours":59.0,"rate_24h":66.0,"room_rate":110.5,"breakfast":0.0,"lunch":19.5,"dinner":33.0,"other":0.0,"drinks":6.5,"hotel_to_office":7.0,"total_residual":66.0},"Munich":{"over_5_hours":29.0,"over_10_hours":73.0,"rate_24h":79.5,"room_rate":147.0,"breakfast":0.0,"lunch":25.5,"dinner":41.0,"other":0.0,"drinks":6.5,"hotel_to_office":6.5,"total_residual":79.5}}},"Hong Kong":{"currency":"All rates are in Hong Kong dollars (unless otherwise stated).","cities":{"Hong Kong":{"over_5_hours":292.5,"over_10_hours":761.5,"rate_24h":816.5,"room_rate":2376.5,"breakfast":0.0,"lunch":253.0,"dinner":429.5,"other":0.0,"drinks":79.0,"hotel_to_office":55.0,"total_residual":816.5}}},"India":{"currency":"All rates are Indian rupees (unless otherwise stated).","cities":{"Mumbai":{"over_5_hours":2186.0,"over_10_hours":4567.5,"rate_24h":5108.0,"room_rate":14888.5,"breakfast":0.0,"lunch":1950.5,"dinner":2146.5,"other":0.0,"drinks":470.5,"hotel_to_office":540.5,"total_residual":5108.0},"New Delhi":{"over_5_hours":2334.0,"over_10_hours":5572.0,"rate_24h":6100.5,"room_rate":13926.0,"breakfast":0.0,"lunch":2020.5,"dinner":2924.5,"other":0.0,"drinks":627.0,"hotel_to_office":528.5,"total_residual":6100.5}}},"Ireland":{"currency":"All rates are in euros (unless otherwise stated).","cities":{"Dublin":{"over_5_hours":38.5,"over_10_hours":94.0,"rate_24h":99.0,"room_rate":149.0,"breakfast":0.0,"lunch":34.0,"dinner":51.5,"other":0.0,"drinks":8.5,"hotel_to_office":5.0,"total_residual":99.0}}},"Italy":{"currency":"All rates are in euros (unless otherwise stated).","cities":{"Bologna":{"over_5_hours":34.0,"over_10_hours":84.5,"rate_24h":96.5,"room_rate":230.0,"breakfast":0.0,"lunch":31.5,"dinner":48.0,"other":6.5,"drinks":5.0,"hotel_to_office":5.5,"total_residual":96.5},"Florence":{"over_5_hours":34.0,"over_10_hours":84.5,"rate_24h":96.5,"room_rate":230.0,"breakfast":0.0,"lunch":31.5,"dinner":48.0,"other":6.5,"drinks":5.0,"hotel_to_office":5.5,"total_residual":96.5},"Genoa":{"over_5_hours":34.0,"over_10_hours":84.5,"rate_24h":96.5,"room_rate":230.0,"breakfast":0.0,"lunch":31.5,"dinner":48.0,"other":6.5,"drinks":5.0,"hotel_to_office":5.5,"total_residual":96.5},"Milan":{"over_5_hours":34.0,"over_10_hours":84.5,"rate_24h":96.5,"room_rate":230.0,"breakfast":0.0,"lunch":31.5,"dinner":48.0,"other":6.5,"drinks":5.0,"hotel_to_office":5.5,"total_residual":96.5},"Turin":{"over_5_hours":34.0,"over_10_hours":84.5,"rate_24h":96.5,"room_rate":230.0,"breakfast":0.0,"lunch":31.5,"dinner":48.0,"other":6.5,"drinks":5.0,"hotel_to_office":5.5,"total_residual":96.5},"Venice":{"over_5_hours":34.0,"over_10_hours":84.5,"rate_24h":96.5,"room_rate":230.0,"breakfast":0.0,"lunch":31.5,"dinner":48.0,"other":6.5,"drinks":5.0,"hotel_to_office":5.5,"total_residual":96.5},"Rome":{"over_5_hours":35.5,"over_10_hours":81.5,"rate_24h":90.0,"room_rate":170.0,"breakfast":0.0,"lunch":31.5,"dinner":42.5,"other":2.5,"drinks":7.5,"hotel_to_office":6.0,"total_residual":90.0},"Naples":{"over_5_hours":35.5,"over_10_hours":81.5,"rate_24h":90.0,"room_rate":170.0,"breakfast":0.0,"lunch":31.5,"dinner":42.5,"other":2.5,"drinks":7.5,"hotel_to_office":6.0,"total_residual":90.0}}},"Japan":{"currency":"All rates are in Japanese yen (unless otherwise stated).","cities":{"Osaka":{"over_5_hours":2578.0,"over_10_hours":8239.5,"rate_24h":11474.0,"room_rate":15333.5,"breakfast":2359.0,"lunch":1634.0,"dinner":4718.0,"other":0.0,"drinks":1887.5,"hotel_to_office":875.5,"total_residual":11474.0},"Tokyo":{"over_5_hours":4445.5,"over_10_hours":10534.5,"rate_24h":11290.5,"room_rate":18381.5,"breakfast":0.0,"lunch":3641.0,"dinner":5285.0,"other":0.0,"drinks":1608.5,"hotel_to_office":756.0,"total_residual":11290.5}}},"Korea, Republic":{"currency":"All rates are in South Korean won (unless otherwise stated).","cities":{"Seoul":{"over_5_hours":64949.0,"over_10_hours":147488.0,"rate_24h":167991.0,"room_rate":277384.0,"breakfast":0.0,"lunch":53447.5,"dinner":71037.5,"other":11276.0,"drinks":23003.0,"hotel_to_office":9227.0,"total_residual":167991.0}}},"Netherlands":{"currency":"All rates are in euros (unless otherwise stated).","cities":{"Amsterdam":{"over_5_hours":25.0,"over_10_hours":65.0,"rate_24h":72.0,"room_rate":150.0,"breakfast":0.0,"lunch":22.0,"dinner":37.5,"other":0.0,"drinks":5.5,"hotel_to_office":7.0,"total_residual":72.0}}},"Norway":{"currency":"All rates are in Norwegian krone (unless otherwise stated).","cities":{"Oslo":{"over_5_hours":326.0,"over_10_hours":806.5,"rate_24h":848.0,"room_rate":1192.5,"breakfast":0.0,"lunch":296.5,"dinner":451.0,"other":0.0,"drinks":59.0,"hotel_to_office":41.5,"total_residual":848.0}}},"Saudi Arabia":{"currency":"All rates are in Saudi riyal (unless otherwise stated).","cities":{"Riyadh":{"over_5_hours":135.5,"over_10_hours":344.5,"rate_24h":484.5,"room_rate":674.5,"breakfast":106.5,"lunch":118.0,"dinner":192.0,"other":0.0,"drinks":34.5,"hotel_to_office":33.5,"total_residual":484.5}}},"Singapore":{"currency":"All rates are in Singapore dollars (unless otherwise stated).","cities":{"Singapore":{"over_5_hours":91.5,"over_10_hours":206.5,"rate_24h":218.0,"room_rate":318.0,"breakfast":0.0,"lunch":79.0,"dinner":102.5,"other":0.0,"drinks":25.0,"hotel_to_office":11.5,"total_residual":218.0}}},"Spain":{"currency":"All rates are in euros (unless otherwise stated).","cities":{"Barcelona":{"over_5_hours":28.0,"over_10_hours":76.0,"rate_24h":101.5,"room_rate":176.0,"breakfast":20.0,"lunch":24.5,"dinner":44.5,"other":0.0,"drinks":7.0,"hotel_to_office":5.5,"total_residual":101.5},"Madrid":{"over_5_hours":32.0,"over_10_hours":86.0,"rate_24h":114.5,"room_rate":172.5,"breakfast":23.0,"lunch":29.5,"dinner":51.5,"other":0.0,"drinks":5.0,"hotel_to_office":5.5,"total_residual":114.5}}},"Sweden":{"currency":"All rates are in Swedish krone (unless otherwise stated).","cities":{"Stockholm":{"over_5_hours":379.0,"over_10_hours":857.5,"rate_24h":917.5,"room_rate":1939.5,"breakfast":0.0,"lunch":345.0,"dinner":445.0,"other":0.0,"drinks":67.5,"hotel_to_office":60.0,"total_residual":917.5}}},"Switzerland":{"currency":"All rates are in Swiss franc (unless otherwise stated).","cities":{"Berne":{"over_5_hours":47.0,"over_10_hours":109.5,"rate_24h":118.0,"room_rate":184.5,"breakfast":0.0,"lunch":43.0,"dinner":59.0,"other":0.0,"drinks":7.5,"hotel_to_office":8.5,"total_residual":118.0},"Geneva":{"over_5_hours":44.6,"over_10_hours":117.5,"rate_24h":155.5,"room_rate":207.5,"breakfast":28.0,"lunch":40.0,"dinner":69.0,"other":0.0,"drinks":8.5,"hotel_to_office":10.0,"total_residual":155.5}}},"Thailand":{"currency":"All rates are in Thai baht (unless otherwise stated).","cities":{"Bangkok":{"over_5_hours":1048.0,"over_10_hours":2565.5,"rate_24h":2965.0,"room_rate":5442.5,"breakfast":0.0,"lunch":884.5,"dinner":1354.0,"other":163.5,"drinks":327.0,"hotel_to_office":236.0,"total_residual":2965.0}}},"United Arab Emirates":{"currency":"All rates are in United Arab Emirates dirham (unelss otherwise stated).","cities":{"Dubai":{"over_5_hours":161.0,"over_10_hours":432.0,"rate_24h":614.5,"room_rate":949.5,"breakfast":127.0,"lunch":139.5,"dinner":250.0,"other":23.5,"drinks":42.5,"hotel_to_office":32.0,"total_residual":614.5}}},"United States of America":{"currency":"All rates are in US dollars (unless otherwise stated).","cities":{"Boston":{"over_5_hours":32.0,"over_10_hours":76.5,"rate_24h":97.5,"room_rate":239.0,"breakfast":13.0,"lunch":29.0,"dinner":41.5,"other":0.0,"drinks":6.0,"hotel_to_office":8.0,"total_residual":97.5},"Chicago":{"over_5_hours":34.5,"over_10_hours":84.0,"rate_24h":112.5,"room_rate":198.0,"breakfast":21.0,"lunch":30.0,"dinner":45.0,"other":0.0,"drinks":9.0,"hotel_to_office":7.5,"total_residual":112.5},"Los Angeles":{"over_5_hours":28.5,"over_10_hours":72.0,"rate_24h":93.0,"room_rate":193.0,"breakfast":12.5,"lunch":24.5,"dinner":40.0,"other":0.0,"drinks":7.5,"hotel_to_office":8.5,"total_residual":93.0},"New York":{"over_5_hours":31.0,"over_10_hours":76.5,"rate_24h":102.5,"room_rate":216.0,"breakfast":18.0,"lunch":27.0,"dinner":42.0,"other":0.0,"drinks":7.5,"hotel_to_office":8.0,"total_residual":102.5},"San Francisco":{"over_5_hours":21.0,"over_10_hours":71.5,"rate_24h":99.5,"room_rate":190.5,"breakfast":20.5,"lunch":16.5,"dinner":46.5,"other":0.0,"drinks":8.5,"hotel_to_office":7.5,"total_residual":99.5}}}};
+const FX = {"_meta":{"source":"HMRC monthly exchange rates","source_url":"https://www.trade-tariff.service.gov.uk/exchange_rates/view/2026-5","month":"2026-05","base_currency":"GBP","note":"Values are units of foreign currency per 1 GBP. To convert foreign amount to GBP: gbp = foreign / rate."},"rates":{"EUR":1.1506,"USD":1.3502,"JPY":215.0285,"AUD":1.8879,"CAD":1.845,"CHF":1.0558,"CNY":9.2141,"HKD":10.5747,"INR":126.586,"KRW":1995.988,"SGD":1.72,"THB":43.4963,"AED":4.9585,"DKK":8.5995,"NOK":12.5511,"SEK":12.3988,"SAR":5.0631},"country_to_currency":{"Australia":"AUD","Belgium":"EUR","Canada":"CAD","China":"CNY","Denmark":"DKK","Finland":"EUR","France":"EUR","Germany":"EUR","Hong Kong":"HKD","India":"INR","Ireland":"EUR","Italy":"EUR","Japan":"JPY","Korea, Republic":"KRW","Netherlands":"EUR","Norway":"NOK","Saudi Arabia":"SAR","Singapore":"SGD","Spain":"EUR","Sweden":"SEK","Switzerland":"CHF","Thailand":"THB","United Arab Emirates":"AED","United States of America":"USD"}};
+
+const DEFAULT_COUNTRY = "France";
+const DEFAULT_CITY = "Paris";
+
+function $(sel, root){return (root||document).querySelector(sel)}
+function $$(sel, root){return Array.from((root||document).querySelectorAll(sel))}
+
+function ymd(d){
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,"0");
+  const dd=String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${dd}`;
+}
+
+function tripDurationHours(arrive, depart){
+  const ms = depart.getTime() - arrive.getTime();
+  if (ms < 0) throw new Error("Depart must be on or after arrive");
+  return ms / 3600000;
+}
+
+function rateBand(hours){
+  if (hours >= 24) return "rate_24h";
+  if (hours >= 10) return "over_10h";
+  if (hours >= 5)  return "over_5h";
+  return "none";
+}
+
+function expandLeg(leg){
+  const total = tripDurationHours(leg.arrive, leg.depart);
+  const full = Math.floor(total / 24);
+  const residual = total - full * 24;
+  const chunks = [];
+  let cursor = new Date(leg.arrive);
+  for (let i=0; i<full; i++){
+    chunks.push({date: ymd(cursor), city: leg.city, country: leg.country, hours: 24, band: "rate_24h", includesRoom: true});
+    cursor = new Date(cursor.getTime() + 24*3600*1000);
+  }
+  if (residual >= 5){
+    chunks.push({date: ymd(cursor), city: leg.city, country: leg.country, hours: Math.round(residual*100)/100, band: rateBand(residual), includesRoom: false});
+  }
+  return chunks;
+}
+
+function subsistenceForBand(band, cityRates){
+  if (band === "rate_24h") return cityRates.rate_24h;
+  if (band === "over_10h") return cityRates.over_10_hours;
+  if (band === "over_5h")  return cityRates.over_5_hours;
+  return 0;
+}
+
+function calculatePerDiem(legs){
+  const lines = [];
+  for (const leg of legs){
+    const countryBlock = RATES[leg.country];
+    if (!countryBlock) throw new Error(`No HMRC rates for country: ${leg.country}`);
+    const cityRates = countryBlock.cities[leg.city];
+    if (!cityRates) throw new Error(`No HMRC rate for city: ${leg.city} (country: ${leg.country})`);
+    const currency = FX.country_to_currency[leg.country];
+    if (!currency) throw new Error(`No currency mapping for country: ${leg.country}`);
+    const fx = currency === "GBP" ? 1 : FX.rates[currency];
+    if (!fx) throw new Error(`No FX rate for currency: ${currency}`);
+    for (const chunk of expandLeg(leg)){
+      if (chunk.band === "none") continue;
+      const subsistenceLocal = subsistenceForBand(chunk.band, cityRates);
+      const roomLocal = chunk.includesRoom ? cityRates.room_rate : 0;
+      const totalLocal = subsistenceLocal + roomLocal;
+      const totalGbp = Math.round((totalLocal / fx) * 100) / 100;
+      lines.push({...chunk, subsistenceLocal, roomLocal, totalLocal, currency, fxRate: fx, totalGbp});
+    }
+  }
+  const r2 = n => Math.round(n*100)/100;
+  return {
+    lines,
+    totalGbp: r2(lines.reduce((s,l)=>s + l.totalLocal/l.fxRate, 0)),
+    subsistenceGbp: r2(lines.reduce((s,l)=>s + l.subsistenceLocal/l.fxRate, 0)),
+    accommodationGbp: r2(lines.reduce((s,l)=>s + l.roomLocal/l.fxRate, 0)),
+  };
+}
+
+/* ----- UI ----- */
+
+function countryOptions(){
+  return Object.keys(RATES).sort().map(c => `<option value="${c}">${c}</option>`).join("");
+}
+
+function cityOptionsFor(country){
+  const block = RATES[country];
+  if (!block) return "";
+  return Object.keys(block.cities).sort().map(c => `<option value="${c}">${c}</option>`).join("");
+}
+
+function bandPill(b){
+  const label = b === "rate_24h" ? "24h full" : b === "over_10h" ? "10–24h" : b === "over_5h" ? "5–10h" : "—";
+  return `<span class="band-pill ${b}">${label}</span>`;
+}
+
+function fmt(n, dp=2){
+  return n.toLocaleString("en-GB",{minimumFractionDigits:dp,maximumFractionDigits:dp});
+}
+
+function defaultDatetime(addHours=0){
+  const d = new Date();
+  d.setMinutes(0,0,0);
+  d.setHours(d.getHours() + addHours);
+  const pad = n => String(n).padStart(2,"0");
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+let legCounter = 0;
+
+function addLegRow(initial){
+  legCounter += 1;
+  const id = legCounter;
+  const country = (initial && initial.country) || DEFAULT_COUNTRY;
+  const city = (initial && initial.city) || DEFAULT_CITY;
+  const arrive = (initial && initial.arrive) || defaultDatetime(0);
+  const depart = (initial && initial.depart) || defaultDatetime(48);
+  const row = document.createElement("div");
+  row.className = "leg";
+  row.dataset.legId = id;
+  row.innerHTML = `
+    <div class="leg-head">
+      <span class="leg-no">Leg ${id}</span>
+      <button type="button" class="remove" data-remove="${id}">Remove</button>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Country</label>
+        <select class="leg-country">${countryOptions()}</select>
+      </div>
+      <div class="field">
+        <label>City</label>
+        <select class="leg-city">${cityOptionsFor(country)}</select>
+      </div>
+      <div class="field">
+        <label>Arrive (local)</label>
+        <input type="datetime-local" class="leg-arrive" value="${arrive}">
+      </div>
+      <div class="field">
+        <label>Depart (local)</label>
+        <input type="datetime-local" class="leg-depart" value="${depart}">
+      </div>
+    </div>
+  `;
+  $(".leg-country", row).value = country;
+  $(".leg-city", row).innerHTML = cityOptionsFor(country);
+  $(".leg-city", row).value = city;
+  $(".leg-country", row).addEventListener("change", (e) => {
+    const c = e.target.value;
+    const citySel = $(".leg-city", row);
+    citySel.innerHTML = cityOptionsFor(c);
+    citySel.value = Object.keys(RATES[c].cities)[0];
+  });
+  $("[data-remove]", row).addEventListener("click", () => {
+    row.remove();
+    renumberLegs();
+  });
+  $("#legs").appendChild(row);
+}
+
+function renumberLegs(){
+  $$("#legs .leg").forEach((row, i) => {
+    $(".leg-no", row).textContent = `Leg ${i+1}`;
+  });
+}
+
+function readLegs(){
+  return $$("#legs .leg").map(row => ({
+    country: $(".leg-country", row).value,
+    city: $(".leg-city", row).value,
+    arrive: new Date($(".leg-arrive", row).value),
+    depart: new Date($(".leg-depart", row).value),
+  }));
+}
+
+function showAlert(msg){
+  const a = $("#alert");
+  a.textContent = msg;
+  a.classList.add("show");
+}
+function hideAlert(){
+  $("#alert").classList.remove("show");
+}
+
+function render(result){
+  hideAlert();
+  const body = $("#result-body");
+  const foot = $("#result-foot");
+  body.innerHTML = result.lines.map(l => `
+    <tr>
+      <td>${l.date}</td>
+      <td>${l.city}, ${l.country}</td>
+      <td>${l.hours}</td>
+      <td>${bandPill(l.band)}</td>
+      <td>${l.includesRoom ? "Yes" : "—"}</td>
+      <td class="num">${fmt(l.subsistenceLocal,2)}</td>
+      <td class="num">${fmt(l.roomLocal,2)}</td>
+      <td>${l.currency}</td>
+      <td class="num">${fmt(l.fxRate,4)}</td>
+      <td class="num">£${fmt(l.totalGbp,2)}</td>
+    </tr>
+  `).join("");
+  foot.innerHTML = `
+    <tr class="subtotal">
+      <td colspan="9">Subtotal — subsistence</td>
+      <td class="num">£${fmt(result.subsistenceGbp,2)}</td>
+    </tr>
+    <tr class="subtotal">
+      <td colspan="9">Subtotal — accommodation</td>
+      <td class="num">£${fmt(result.accommodationGbp,2)}</td>
+    </tr>
+    <tr class="total">
+      <td colspan="9">TOTAL (GBP)</td>
+      <td class="num">£${fmt(result.totalGbp,2)}</td>
+    </tr>
+  `;
+  const usedCurrencies = [...new Set(result.lines.map(l => l.currency))];
+  $("#fx-chips").innerHTML = usedCurrencies.map(c => `
+    <span class="fx-chip">${c} = ${fmt(FX.rates[c],4)} per £1</span>
+  `).join("");
+  $("#result-sub").textContent = `${result.lines.length} line${result.lines.length===1?"":"s"} · total £${fmt(result.totalGbp,2)}`;
+  $("#empty-state").style.display = "none";
+  $("#result-table-wrap").style.display = "block";
+}
+
+function init(){
+  $("#fx-month").textContent = FX._meta.month;
+  $("#fx-month-2").textContent = FX._meta.month;
+  addLegRow();
+  $("#add-leg").addEventListener("click", () => addLegRow());
+  $("#calc").addEventListener("click", () => {
+    try {
+      const legs = readLegs();
+      if (legs.length === 0){
+        showAlert("Please add at least one leg.");
+        return;
+      }
+      for (const [i, leg] of legs.entries()){
+        if (isNaN(leg.arrive.getTime()) || isNaN(leg.depart.getTime())){
+          showAlert(`Leg ${i+1}: please fill both arrive and depart times.`);
+          return;
+        }
+        if (leg.depart <= leg.arrive){
+          showAlert(`Leg ${i+1}: depart must be after arrive.`);
+          return;
+        }
+      }
+      const result = calculatePerDiem(legs);
+      render(result);
+    } catch (err){
+      showAlert(err.message || String(err));
+    }
+  });
+  $("#reset").addEventListener("click", () => {
+    $("#legs").innerHTML = "";
+    legCounter = 0;
+    addLegRow();
+    $("#empty-state").style.display = "block";
+    $("#result-table-wrap").style.display = "none";
+    $("#result-sub").textContent = "";
+    hideAlert();
+  });
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
